@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Care · Victoria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <h1 class="app-title">My Plants</h1>
+        <p class="header-date" id="current-date"></p>
+      </div>
+      <span class="season-badge" id="season-badge"></span>
+    </div>
+    <p class="season-tip" id="season-tip"></p>
+    <div class="summary-bar" id="summary-bar"></div>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="attention">Needs Attention</button>
+    <button class="filter-btn" data-filter="water">Water Due</button>
+    <button class="filter-btn" data-filter="fertilize">Fertilize Due</button>
+  </div>
+
+  <main class="plant-grid" id="plant-grid"></main>
+
+  <footer class="app-footer">
+    <p>Victoria, BC · South-facing condo · 9 plants</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
