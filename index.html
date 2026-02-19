@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Care · Victoria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>🌿 Plant Care</h1>
+    <div class="header-badges">
+      <span class="badge badge-overdue" id="stat-overdue"></span>
+      <span class="badge badge-due" id="stat-due"></span>
+      <span class="badge badge-good" id="stat-good"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="plant-grid" id="plant-grid"></div>
+</main>
+
+<!-- Plant detail modal -->
+<div class="modal-overlay" id="plant-modal-overlay">
+  <div class="modal" id="plant-modal">
+
+    <div class="modal-photo-section" id="modal-photo">
+      <!-- filled by JS -->
+      <button class="modal-close" id="modal-close-btn" aria-label="Close">&#x2715;</button>
+    </div>
+    <input type="file" id="photo-input" accept="image/*">
+
+    <div class="modal-header">
+      <div class="modal-plant-name" id="modal-plant-name"></div>
+      <div class="modal-plant-latin" id="modal-plant-latin"></div>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Light note -->
+      <div class="modal-section">
+        <div class="modal-section-title">&#9728;&#65039; Your Setup — Light</div>
+        <div class="light-note" id="modal-light-note"></div>
+      </div>
+
+      <!-- Care status -->
+      <div class="modal-section">
+        <div class="modal-section-title">Care Status</div>
+        <div class="care-cards" id="modal-care-cards"></div>
+      </div>
+
+      <!-- Care tips -->
+      <div class="modal-section">
+        <div class="modal-section-title">Care Tips</div>
+        <div class="care-tips">
+          <div class="tip-row"><span class="tip-icon">&#128167;</span><span id="modal-water-note"></span></div>
+          <div class="tip-row"><span class="tip-icon">&#127807;</span><span id="modal-fertilize-note"></span></div>
+          <div class="tip-row"><span class="tip-icon">&#129716;</span><span id="modal-repot-note"></span></div>
+        </div>
+      </div>
+
+      <!-- Adjust intervals -->
+      <div class="modal-section">
+        <div class="modal-section-title">Adjust Intervals</div>
+        <div class="interval-grid">
+          <div class="interval-row">
+            <span class="tip-icon">&#128167;</span>
+            <label>Water every</label>
+            <input type="number" id="int-water" class="interval-input" min="1" max="90">
+            <label>days</label>
+          </div>
+          <div class="interval-row">
+            <span class="tip-icon">&#127807;</span>
+            <label>Fertilize every</label>
+            <input type="number" id="int-fertilize" class="interval-input" min="1" max="180">
+            <label>days</label>
+          </div>
+          <div class="interval-row">
+            <span class="tip-icon">&#129716;</span>
+            <label>Repot every</label>
+            <input type="number" id="int-repot" class="interval-input" min="1" max="60">
+            <label>months</label>
+          </div>
+        </div>
+        <button class="save-btn" id="save-intervals-btn">Save Intervals</button>
+      </div>
+
+      <!-- History -->
+      <div class="modal-section">
+        <div class="modal-section-title">Care History</div>
+        <ul class="history-list" id="modal-history-list"></ul>
+      </div>
+
+      <!-- Notes -->
+      <div class="modal-section">
+        <div class="modal-section-title">My Notes</div>
+        <textarea class="notes-area" id="modal-notes" placeholder="Observations, issues, things to remember..."></textarea>
+        <button class="save-btn" id="save-notes-btn">Save Notes</button>
+      </div>
+
+    </div><!-- end modal-body -->
+  </div><!-- end modal -->
+</div><!-- end overlay -->
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
